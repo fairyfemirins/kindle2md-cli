@@ -47,17 +47,24 @@ Customize output by editing templates in `kindle2md/templates/`:
 - `notion.md`
 - `logseq.md`
 
-## Development
-```bash
-# Install in development mode
-pip install -e .
+### Example: `obsidian.md`
+```markdown
+# {{ title }}
 
-# Run tests
-python -m pytest tests/ -v
+> **Author**: {{ author }}
+> **Location**: {{ highlights[0].location if highlights else "?" }}
 
-# Generate sample data
-python3 scripts/generate_sample.py > test_clippings.txt
+## Highlights
+{% for highlight in highlights %}
+- {{ highlight.text }} *(Page {{ highlight.page }})*
+{% endfor %}
 ```
 
-## License
-MIT
+## Scripts
+- Generate sample data:
+  ```bash
+  python3 scripts/generate_sample.py > test_clippings.txt
+  ```
+
+## References
+- [Kindle `My Clippings.txt` Format](references/kindle-clippings-format.md)
